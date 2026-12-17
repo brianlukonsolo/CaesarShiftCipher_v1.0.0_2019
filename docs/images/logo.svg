@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="title desc">
+<title id="title">Caesar Shift Cipher</title>
+<desc id="desc">A Roman cipher wheel. The outer ring holds the alphabet; the inner ring is turned three places, so A lines up with D. A laurel wreath surrounds the Roman numeral III, with a steaming coffee cup above it and a ribbon reading JAVA below it, because the program is written in Java.</desc>
+<defs>
+<radialGradient id="night" cx="50%" cy="38%" r="65%">
+<stop offset="0" stop-color="#2d2340"/><stop offset="1" stop-color="#130f1b"/>
+</radialGradient>
+<radialGradient id="crimson" cx="50%" cy="35%" r="70%">
+<stop offset="0" stop-color="#a32f3e"/><stop offset="1" stop-color="#5a1220"/>
+</radialGradient>
+<radialGradient id="medallion" cx="50%" cy="40%" r="65%">
+<stop offset="0" stop-color="#2a2038"/><stop offset="1" stop-color="#120e18"/>
+</radialGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#fbe3a0"/><stop offset=".5" stop-color="#e0b35a"/><stop offset="1" stop-color="#9c6a24"/>
+</linearGradient>
+<filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+<feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000" flood-opacity=".55"/>
+</filter>
+</defs>
+
+<!-- outer ring: the plain alphabet -->
+<circle cx="256" cy="256" r="252" fill="url(#night)"/>
+<circle cx="256" cy="256" r="246" fill="none" stroke="url(#gold)" stroke-width="6"/>
+<circle cx="256" cy="256" r="236" fill="none" stroke="#e0b35a" stroke-opacity=".55" stroke-width="1.2"/>
+<path d="M278.66 69.37L284.09 24.7M322.67 80.22L338.62 38.14M362.8 101.28L388.36 64.24M396.72 131.33L430.4 101.49M422.47 168.63L462.31 147.72M438.54 211.01L482.23 200.24M444 256L489 256M438.54 300.99L482.23 311.76M422.47 343.37L462.31 364.28M396.72 380.67L430.4 410.51M362.8 410.72L388.36 447.76M322.67 431.78L338.62 473.86M278.66 442.63L284.09 487.3M233.34 442.63L227.91 487.3M189.33 431.78L173.38 473.86M149.2 410.72L123.64 447.76M115.28 380.67L81.6 410.51M89.53 343.37L49.69 364.28M73.46 300.99L29.77 311.76M68 256L23 256M73.46 211.01L29.77 200.24M89.53 168.63L49.69 147.72M115.28 131.33L81.6 101.49M149.2 101.28L123.64 64.24M189.33 80.22L173.38 38.14M233.34 69.37L227.91 24.7" stroke="#e0b35a" stroke-opacity="0.32" stroke-width="1.4" stroke-linecap="round"/>
+<g font-family="Georgia, 'Times New Roman', Times, serif" font-size="27" font-weight="bold" text-anchor="middle"><text x="256" y="54.72" transform="rotate(0 256 256)" fill="#ffe7a8">A</text><text x="256" y="54.72" transform="rotate(13.85 256 256)" fill="#f6ead0">B</text><text x="256" y="54.72" transform="rotate(27.69 256 256)" fill="#f6ead0">C</text><text x="256" y="54.72" transform="rotate(41.54 256 256)" fill="#f6ead0">D</text><text x="256" y="54.72" transform="rotate(55.38 256 256)" fill="#f6ead0">E</text><text x="256" y="54.72" transform="rotate(69.23 256 256)" fill="#f6ead0">F</text><text x="256" y="54.72" transform="rotate(83.08 256 256)" fill="#f6ead0">G</text><text x="256" y="54.72" transform="rotate(96.92 256 256)" fill="#f6ead0">H</text><text x="256" y="54.72" transform="rotate(110.77 256 256)" fill="#f6ead0">I</text><text x="256" y="54.72" transform="rotate(124.62 256 256)" fill="#f6ead0">J</text><text x="256" y="54.72" transform="rotate(138.46 256 256)" fill="#f6ead0">K</text><text x="256" y="54.72" transform="rotate(152.31 256 256)" fill="#f6ead0">L</text><text x="256" y="54.72" transform="rotate(166.15 256 256)" fill="#f6ead0">M</text><text x="256" y="54.72" transform="rotate(180 256 256)" fill="#f6ead0">N</text><text x="256" y="54.72" transform="rotate(193.85 256 256)" fill="#f6ead0">O</text><text x="256" y="54.72" transform="rotate(207.69 256 256)" fill="#f6ead0">P</text><text x="256" y="54.72" transform="rotate(221.54 256 256)" fill="#f6ead0">Q</text><text x="256" y="54.72" transform="rotate(235.38 256 256)" fill="#f6ead0">R</text><text x="256" y="54.72" transform="rotate(249.23 256 256)" fill="#f6ead0">S</text><text x="256" y="54.72" transform="rotate(263.08 256 256)" fill="#f6ead0">T</text><text x="256" y="54.72" transform="rotate(276.92 256 256)" fill="#f6ead0">U</text><text x="256" y="54.72" transform="rotate(290.77 256 256)" fill="#f6ead0">V</text><text x="256" y="54.72" transform="rotate(304.62 256 256)" fill="#f6ead0">W</text><text x="256" y="54.72" transform="rotate(318.46 256 256)" fill="#f6ead0">X</text><text x="256" y="54.72" transform="rotate(332.31 256 256)" fill="#f6ead0">Y</text><text x="256" y="54.72" transform="rotate(346.15 256 256)" fill="#f6ead0">Z</text></g>
+
+<!-- inner ring: the alphabet turned three places -->
+<g filter="url(#shadow)">
+<circle cx="256" cy="256" r="184" fill="url(#crimson)"/>
+</g>
+<circle cx="256" cy="256" r="184" fill="none" stroke="url(#gold)" stroke-width="3.5"/>
+<path d="M272.15 122.98L277.7 77.31M303.52 130.71L319.83 87.7M332.12 145.72L358.25 107.86M356.3 167.14L390.73 136.64M374.65 193.73L415.38 172.35M386.11 223.93L430.77 212.92M390 256L436 256M386.11 288.07L430.77 299.08M374.65 318.27L415.38 339.65M356.3 344.86L390.73 375.36M332.12 366.28L358.25 404.14M303.52 381.29L319.83 424.3M272.15 389.02L277.7 434.69M239.85 389.02L234.3 434.69M208.48 381.29L192.17 424.3M179.88 366.28L153.75 404.14M155.7 344.86L121.27 375.36M137.35 318.27L96.62 339.65M125.89 288.07L81.23 299.08M122 256L76 256M125.89 223.93L81.23 212.92M137.35 193.73L96.62 172.35M155.7 167.14L121.27 136.64M179.88 145.72L153.75 107.86M208.48 130.71L192.17 87.7M239.85 122.98L234.3 77.31" stroke="#f3c98b" stroke-opacity="0.28" stroke-width="1.4" stroke-linecap="round"/>
+<g font-family="Georgia, 'Times New Roman', Times, serif" font-size="22" font-weight="bold" text-anchor="middle"><text x="256" y="105.92" transform="rotate(0 256 256)" fill="#ffe7a8">D</text><text x="256" y="105.92" transform="rotate(13.85 256 256)" fill="#f6ead0">E</text><text x="256" y="105.92" transform="rotate(27.69 256 256)" fill="#f6ead0">F</text><text x="256" y="105.92" transform="rotate(41.54 256 256)" fill="#f6ead0">G</text><text x="256" y="105.92" transform="rotate(55.38 256 256)" fill="#f6ead0">H</text><text x="256" y="105.92" transform="rotate(69.23 256 256)" fill="#f6ead0">I</text><text x="256" y="105.92" transform="rotate(83.08 256 256)" fill="#f6ead0">J</text><text x="256" y="105.92" transform="rotate(96.92 256 256)" fill="#f6ead0">K</text><text x="256" y="105.92" transform="rotate(110.77 256 256)" fill="#f6ead0">L</text><text x="256" y="105.92" transform="rotate(124.62 256 256)" fill="#f6ead0">M</text><text x="256" y="105.92" transform="rotate(138.46 256 256)" fill="#f6ead0">N</text><text x="256" y="105.92" transform="rotate(152.31 256 256)" fill="#f6ead0">O</text><text x="256" y="105.92" transform="rotate(166.15 256 256)" fill="#f6ead0">P</text><text x="256" y="105.92" transform="rotate(180 256 256)" fill="#f6ead0">Q</text><text x="256" y="105.92" transform="rotate(193.85 256 256)" fill="#f6ead0">R</text><text x="256" y="105.92" transform="rotate(207.69 256 256)" fill="#f6ead0">S</text><text x="256" y="105.92" transform="rotate(221.54 256 256)" fill="#f6ead0">T</text><text x="256" y="105.92" transform="rotate(235.38 256 256)" fill="#f6ead0">U</text><text x="256" y="105.92" transform="rotate(249.23 256 256)" fill="#f6ead0">V</text><text x="256" y="105.92" transform="rotate(263.08 256 256)" fill="#f6ead0">W</text><text x="256" y="105.92" transform="rotate(276.92 256 256)" fill="#f6ead0">X</text><text x="256" y="105.92" transform="rotate(290.77 256 256)" fill="#f6ead0">Y</text><text x="256" y="105.92" transform="rotate(304.62 256 256)" fill="#f6ead0">Z</text><text x="256" y="105.92" transform="rotate(318.46 256 256)" fill="#f6ead0">A</text><text x="256" y="105.92" transform="rotate(332.31 256 256)" fill="#f6ead0">B</text><text x="256" y="105.92" transform="rotate(346.15 256 256)" fill="#f6ead0">C</text></g>
+
+<!-- A lines up with D -->
+<path d="M227.55 21.72A236 236 0 0 1 284.45 21.72L271.91 124.96A132 132 0 0 0 240.09 124.96Z" fill="#ffe7a8" fill-opacity=".16" stroke="url(#gold)" stroke-width="2" stroke-linejoin="round"/>
+
+<!-- centre medallion -->
+<g filter="url(#shadow)">
+<circle cx="256" cy="256" r="130" fill="url(#medallion)"/>
+</g>
+<circle cx="256" cy="256" r="130" fill="none" stroke="url(#gold)" stroke-width="3.5"/>
+<circle cx="256" cy="256" r="121" fill="none" stroke="#e0b35a" stroke-opacity=".45" stroke-width="1"/>
+<path d="M249.02 355.76A100 100 0 0 1 194.43 177.2" fill="none" stroke="url(#gold)" stroke-width="2.2" stroke-linecap="round"/><g fill="url(#gold)"><ellipse cx="218.89" cy="357.96" rx="11.5" ry="4.6" transform="rotate(162 218.89 357.96)"/><ellipse cx="224.71" cy="341.98" rx="11.5" ry="4.6" transform="rotate(238 224.71 341.98)"/><ellipse cx="189.46" cy="341.16" rx="10.92" ry="4.37" transform="rotate(180 189.46 341.16)"/><ellipse cx="199.41" cy="328.44" rx="10.92" ry="4.37" transform="rotate(256 199.41 328.44)"/><ellipse cx="166.75" cy="316.2" rx="10.35" ry="4.14" transform="rotate(198 166.75 316.2)"/><ellipse cx="179.44" cy="307.64" rx="10.35" ry="4.14" transform="rotate(274 179.44 307.64)"/><ellipse cx="152.93" cy="285.56" rx="9.78" ry="3.91" transform="rotate(216 152.93 285.56)"/><ellipse cx="166.82" cy="281.57" rx="9.78" ry="3.91" transform="rotate(292 166.82 281.57)"/><ellipse cx="149.27" cy="252.27" rx="9.2" ry="3.68" transform="rotate(234 149.27 252.27)"/><ellipse cx="162.86" cy="252.75" rx="9.2" ry="3.68" transform="rotate(310 162.86 252.75)"/><ellipse cx="156.04" cy="219.62" rx="8.62" ry="3.45" transform="rotate(252 156.04 219.62)"/><ellipse cx="168.02" cy="223.98" rx="8.62" ry="3.45" transform="rotate(328 168.02 223.98)"/><ellipse cx="172.51" cy="190.77" rx="8.05" ry="3.22" transform="rotate(270 172.51 190.77)"/><ellipse cx="181.89" cy="198.1" rx="8.05" ry="3.22" transform="rotate(346 181.89 198.1)"/><ellipse cx="196.99" cy="168.52" rx="7.48" ry="2.99" transform="rotate(288 196.99 168.52)"/><ellipse cx="203.17" cy="177.68" rx="7.48" ry="2.99" transform="rotate(364 203.17 177.68)"/><ellipse cx="198.64" cy="174.08" rx="8" ry="3.4" transform="rotate(325 198.64 174.08)"/></g>
+<g transform="translate(512 0) scale(-1 1)"><path d="M249.02 355.76A100 100 0 0 1 194.43 177.2" fill="none" stroke="url(#gold)" stroke-width="2.2" stroke-linecap="round"/><g fill="url(#gold)"><ellipse cx="218.89" cy="357.96" rx="11.5" ry="4.6" transform="rotate(162 218.89 357.96)"/><ellipse cx="224.71" cy="341.98" rx="11.5" ry="4.6" transform="rotate(238 224.71 341.98)"/><ellipse cx="189.46" cy="341.16" rx="10.92" ry="4.37" transform="rotate(180 189.46 341.16)"/><ellipse cx="199.41" cy="328.44" rx="10.92" ry="4.37" transform="rotate(256 199.41 328.44)"/><ellipse cx="166.75" cy="316.2" rx="10.35" ry="4.14" transform="rotate(198 166.75 316.2)"/><ellipse cx="179.44" cy="307.64" rx="10.35" ry="4.14" transform="rotate(274 179.44 307.64)"/><ellipse cx="152.93" cy="285.56" rx="9.78" ry="3.91" transform="rotate(216 152.93 285.56)"/><ellipse cx="166.82" cy="281.57" rx="9.78" ry="3.91" transform="rotate(292 166.82 281.57)"/><ellipse cx="149.27" cy="252.27" rx="9.2" ry="3.68" transform="rotate(234 149.27 252.27)"/><ellipse cx="162.86" cy="252.75" rx="9.2" ry="3.68" transform="rotate(310 162.86 252.75)"/><ellipse cx="156.04" cy="219.62" rx="8.62" ry="3.45" transform="rotate(252 156.04 219.62)"/><ellipse cx="168.02" cy="223.98" rx="8.62" ry="3.45" transform="rotate(328 168.02 223.98)"/><ellipse cx="172.51" cy="190.77" rx="8.05" ry="3.22" transform="rotate(270 172.51 190.77)"/><ellipse cx="181.89" cy="198.1" rx="8.05" ry="3.22" transform="rotate(346 181.89 198.1)"/><ellipse cx="196.99" cy="168.52" rx="7.48" ry="2.99" transform="rotate(288 196.99 168.52)"/><ellipse cx="203.17" cy="177.68" rx="7.48" ry="2.99" transform="rotate(364 203.17 177.68)"/><ellipse cx="198.64" cy="174.08" rx="8" ry="3.4" transform="rotate(325 198.64 174.08)"/></g></g>
+<!-- a ribbon tying the wreath: made with Java -->
+<g filter="url(#shadow)">
+<path d="M206 328H182l8 15-8 15h24zM306 328h24l-8 15 8 15h-24z" fill="#5a1220" stroke="#e0b35a" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M196 350l10 8v-8zM316 350l-10 8v-8z" fill="#33091a"/>
+<rect x="196" y="320" width="120" height="30" fill="url(#crimson)" stroke="url(#gold)" stroke-width="1.6"/>
+</g>
+<text x="258.5" y="342" font-family="Georgia, 'Times New Roman', Times, serif" font-size="20" font-weight="bold" text-anchor="middle" letter-spacing="5" fill="#ffe7a8">JAVA</text>
+
+<!-- a steaming cup of coffee: the symbol of Java -->
+<g fill="none" stroke="#e0b35a" stroke-width="2.4" stroke-linecap="round" stroke-opacity=".9">
+<path d="M244 191c-4-4 4-7 0-11s4-7 0-10"/>
+<path d="M252 189c-4-4 4-7 0-11s4-7 0-10"/>
+<path d="M260 191c-4-4 4-7 0-11s4-7 0-10"/>
+</g>
+<path d="M267 198h3.5a5.5 5.5 0 0 1 0 11h-5" fill="none" stroke="url(#gold)" stroke-width="3"/>
+<g fill="url(#gold)">
+<path d="M237 194h30v4c0 8-6 13-14 13h-2c-8 0-14-5-14-13z"/>
+<ellipse cx="252" cy="214" rx="21" ry="2.8"/>
+</g>
+
+<!-- the Roman numeral III: Caesar's own shift -->
+<g fill="url(#gold)">
+<rect x="214" y="228" width="84" height="4.5" rx="1.5"/>
+<rect x="214" y="288.5" width="84" height="4.5" rx="1.5"/>
+<text x="256" y="282.5" font-family="Georgia, 'Times New Roman', Times, serif" font-size="64" font-weight="bold" text-anchor="middle" letter-spacing="2">III</text>
+</g>
+</svg>
