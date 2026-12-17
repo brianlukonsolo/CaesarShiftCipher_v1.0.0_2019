@@ -1,2 +1,7 @@
-.idea\
-Caesarshiftcryptoalgorithm.iml
+# Build output
+target/
+out/
+
+# IntelliJ IDEA / PyCharm
+.idea/
+*.iml
