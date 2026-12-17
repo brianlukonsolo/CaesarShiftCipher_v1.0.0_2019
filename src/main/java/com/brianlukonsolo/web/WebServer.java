@@ -41,7 +41,8 @@ public final class WebServer {
      */
     public static WebServer start(String host, int port, String version) throws IOException {
         HttpServer server = HttpServer.create(new InetSocketAddress(host, port), 0);
-        ExecutorService workers = Executors.newFixedThreadPool(8);
+        // Each request gets its own virtual thread, so a slow visitor never holds up the others.
+        ExecutorService workers = Executors.newVirtualThreadPerTaskExecutor();
         server.setExecutor(workers);
         server.createContext("/api/", new ApiHandler(new ChallengeBook(new Random()), version));
         server.createContext("/", new StaticFileHandler());

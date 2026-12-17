@@ -4,6 +4,7 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.PrintStream;
+import java.io.Serial;
 import java.io.UncheckedIOException;
 import java.util.Arrays;
 import java.util.Locale;
@@ -196,6 +197,9 @@ public final class Application {
 
     /** Signals that standard input was closed, so there is nothing more to read. */
     private static final class EndOfInputException extends RuntimeException {
+        @Serial
+        private static final long serialVersionUID = 1L;
+
         EndOfInputException() {
             super("No more input", null, false, false);
         }

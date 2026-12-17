@@ -5,7 +5,7 @@
 #   docker run --rm -it caesar-shift-cipher:1.2.0 --cli          # the command-line program instead
 
 # ---------- Build: compile, test and package the jar with Maven ----------
-FROM maven:3.9-eclipse-temurin-21 AS build
+FROM maven:3.10-eclipse-temurin-27 AS build
 WORKDIR /build
 
 # Download the plugins and libraries first, so this layer is reused until pom.xml changes.
@@ -17,7 +17,7 @@ COPY docs/images/logo.svg ./docs/images/logo.svg
 RUN mvn -B package
 
 # ---------- Run: a small Java runtime holding only the jar ----------
-FROM eclipse-temurin:21-jre-alpine
+FROM eclipse-temurin:27-jre-alpine
 
 LABEL org.opencontainers.image.title="Caesar Shift Cipher" \
       org.opencontainers.image.description="The classic Caesar shift cipher, with a command-line program and a browser app." \

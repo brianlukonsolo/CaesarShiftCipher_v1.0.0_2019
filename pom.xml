@@ -13,7 +13,7 @@
     <description>The classic Caesar shift cipher, with a command-line program and a browser app.</description>
 
     <properties>
-        <maven.compiler.release>17</maven.compiler.release>
+        <maven.compiler.release>27</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
         <main.class>com.brianlukonsolo.Application</main.class>

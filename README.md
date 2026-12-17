@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img alt="Java 17+" src="https://img.shields.io/badge/Java-17%2B-b07219?logo=openjdk&logoColor=white">
+  <img alt="Java 27+" src="https://img.shields.io/badge/Java-27%2B-b07219?logo=openjdk&logoColor=white">
   <img alt="Built with Maven" src="https://img.shields.io/badge/build-Maven-c71a36?logo=apachemaven&logoColor=white">
   <img alt="Tested with JUnit 4" src="https://img.shields.io/badge/tests-JUnit%204-25a162?logo=junit5&logoColor=white">
   <img alt="Runs in Docker" src="https://img.shields.io/badge/runs%20in-Docker-2496ed?logo=docker&logoColor=white">
@@ -157,8 +157,8 @@ Then open **http://localhost:8080** in your browser. The first start takes a min
 
 | Tool | Version |
 |:-----|:--------|
-| ☕ Java (JDK) | 17 or newer |
-| 📦 Maven | 3.6.3 or newer, or the copy built into IntelliJ IDEA |
+| ☕ Java (JDK) | 27 or newer |
+| 📦 Maven | 3.9 or newer, or the copy built into IntelliJ IDEA |
 
 ```bash
 git clone https://github.com/brianlukonsolo/CaesarShiftCipher_v1.0.0_2019.git
@@ -176,7 +176,7 @@ This compiles the code, runs the tests, and creates `target/caesar-shift-cipher.
 The browser app listens on port `8080` and only accepts connections from your own computer. To change that, set the `PORT` and `HOST` environment variables before starting it.
 
 > [!NOTE]
-> **Using IntelliJ IDEA?** Open the folder as a project, set the project SDK to Java 17 or newer (**File → Project Structure → Project**), then run `Application`. Add `--web` under **Run → Edit Configurations → Program arguments** for the browser app.
+> **Using IntelliJ IDEA?** Open the folder as a project, set the project SDK to Java 27 or newer (**File → Project Structure → Project**), then run `Application`. Add `--web` under **Run → Edit Configurations → Program arguments** for the browser app.
 
 ## 💻 The command-line program
 
@@ -282,7 +282,7 @@ There are **38 tests** in four groups:
 
 ```text
 CaesarShiftCipher_v1.0.0_2019/
-├── pom.xml                             Maven build: Java 17, JUnit 4, runnable jar
+├── pom.xml                             Maven build: Java 27, JUnit 4, runnable jar
 ├── Dockerfile                          Builds the app and runs it in a small container
 ├── docker-compose.yml                  Starts the container with one command
 ├── README.md                           This file

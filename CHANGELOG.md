@@ -18,8 +18,9 @@ All notable changes to this project are listed here, newest first.
 
 ### ✨ Changed
 
+- **Java 27, the newest release, is now required** (it was Java 17). The Docker image builds and runs on Java 27 too.
 - The command-line banner now mentions the `--web` option.
-- The web server uses only the JDK, so the project still needs no libraries apart from JUnit for the tests.
+- The web server uses only the JDK, so the project still needs no libraries apart from JUnit for the tests. It handles each request on its own virtual thread.
 
 ### 🧪 Tests
 
