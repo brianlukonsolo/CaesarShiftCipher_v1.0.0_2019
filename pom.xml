@@ -6,11 +6,11 @@
 
     <groupId>com.brianlukonsolo</groupId>
     <artifactId>CaesarShiftCipher_v1.0.0_2019</artifactId>
-    <version>1.1.0</version>
+    <version>1.2.0</version>
     <packaging>jar</packaging>
 
     <name>Caesar Shift Cipher</name>
-    <description>A command-line implementation of the classic Caesar shift cipher.</description>
+    <description>The classic Caesar shift cipher, with a command-line program and a browser app.</description>
 
     <properties>
         <maven.compiler.release>17</maven.compiler.release>
@@ -30,6 +30,19 @@
 
     <build>
         <finalName>caesar-shift-cipher</finalName>
+        <resources>
+            <resource>
+                <directory>src/main/resources</directory>
+            </resource>
+            <resource>
+                <!-- The logo is kept once, in docs/images, and copied into the web app at build time. -->
+                <directory>docs/images</directory>
+                <targetPath>web/images</targetPath>
+                <includes>
+                    <include>logo.svg</include>
+                </includes>
+            </resource>
+        </resources>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>

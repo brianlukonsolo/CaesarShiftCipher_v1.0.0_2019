@@ -1,0 +1,10 @@
+# Only pom.xml, src/ and docs/images/ are needed to build the image.
+.git
+.gitignore
+.idea
+.claude
+*.iml
+target
+out
+Dockerfile
+docker-compose.yml

@@ -5,8 +5,11 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.PrintStream;
 import java.io.UncheckedIOException;
+import java.util.Arrays;
 import java.util.Locale;
 import java.util.Optional;
+
+import com.brianlukonsolo.web.WebServer;
 
 /**
  * Interactive command-line front end for {@link CaesarCipher}.
@@ -17,7 +20,7 @@ import java.util.Optional;
  */
 public final class Application {
 
-    static final String VERSION = "1.1.0";
+    static final String VERSION = "1.2.0";
 
     private static final int BOX_WIDTH = 74;
     private static final String DIVIDER = "[" + "01".repeat(BOX_WIDTH / 2) + "]";
@@ -42,7 +45,15 @@ public final class Application {
         this.output = output;
     }
 
-    public static void main(String[] args) {
+    /**
+     * Starts the interactive command-line program, or the browser version when run with
+     * {@code --web}.
+     */
+    public static void main(String[] args) throws IOException {
+        if (Arrays.asList(args).contains("--web")) {
+            WebServer.run(VERSION);
+            return;
+        }
         BufferedReader keyboard = new BufferedReader(new InputStreamReader(System.in));
         new Application(keyboard, System.out).run();
     }
@@ -146,6 +157,7 @@ public final class Application {
         output.println(DIVIDER);
         output.println();
         output.println(">> Welcome to Brian Lukonsolo's implementation of the Caesar Shift Cipher <<");
+        output.println("   Prefer a browser? Start the program with --web instead.");
         output.println();
     }
 

@@ -1,0 +1,19 @@
+# Start the browser app with:  docker compose up -d
+# Then open http://localhost:8080. Stop it with:  docker compose down
+
+services:
+  caesar-shift-cipher:
+    build: .
+    image: caesar-shift-cipher:1.2.0
+    container_name: caesar-shift-cipher
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+    # The app needs no write access and no special privileges.
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true

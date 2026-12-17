@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Caesar Shift Cipher</title>
+  <meta name="description" content="Encrypt, decrypt and break Caesar shift ciphers in your browser, powered by Java.">
+  <meta name="theme-color" content="#130f1b">
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="app.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the tools</a>
+
+  <header class="masthead">
+    <a class="brand" href="#workbench">
+      <img src="images/logo.svg" alt="" width="48" height="48">
+      <h1 class="brand-name">Caesar Shift Cipher</h1>
+    </a>
+
+    <nav class="tabs" role="tablist" aria-label="Tools">
+      <button class="tab" type="button" role="tab" id="tab-workbench" aria-controls="view-workbench" data-view="workbench">Workbench</button>
+      <button class="tab" type="button" role="tab" id="tab-code-breaker" aria-controls="view-code-breaker" data-view="code-breaker">Code breaker</button>
+      <button class="tab" type="button" role="tab" id="tab-challenge" aria-controls="view-challenge" data-view="challenge">Challenge</button>
+    </nav>
+
+    <p class="engine" id="engine-status" role="status">
+      <span class="engine-lamp" aria-hidden="true"></span>
+      <span class="engine-text">Connecting to the Java engine</span>
+    </p>
+  </header>
+
+  <main id="main">
+    <!-- Workbench: turn the wheel, type a message, watch every letter move. -->
+    <section class="view view-instrument" id="view-workbench" role="tabpanel" aria-labelledby="tab-workbench">
+      <div class="console console-top">
+        <div class="mode-switch" role="radiogroup" aria-label="What to do with the message">
+          <button type="button" role="radio" aria-checked="true" data-mode="encrypt">Encrypt</button>
+          <button type="button" role="radio" aria-checked="false" data-mode="decrypt">Decrypt</button>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="wb-input" id="wb-input-label">Message to encrypt</label>
+          <textarea class="text-input" id="wb-input" rows="4" spellcheck="false">Veni, vidi, vici.</textarea>
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <span class="field-label" id="wb-output-label">Encrypted message</span>
+            <span class="field-actions">
+              <button class="btn btn-quiet" type="button" id="wb-copy">Copy</button>
+              <button class="btn btn-quiet" type="button" id="wb-swap">Swap</button>
+            </span>
+          </div>
+          <output class="text-output" id="wb-output" for="wb-input wb-shift" aria-labelledby="wb-output-label"></output>
+          <p class="error" id="wb-error" role="alert" hidden></p>
+        </div>
+      </div>
+
+      <div class="instrument">
+        <div class="wheel-mount" id="wb-wheel"></div>
+        <div class="dial">
+          <button class="dial-step" type="button" id="wb-minus" aria-label="Shift back one place">&minus;</button>
+          <label class="dial-readout">
+            <span class="dial-caption">Shift</span>
+            <input class="dial-input" id="wb-shift" type="text" inputmode="numeric" autocomplete="off" value="3" aria-describedby="wb-shift-note">
+          </label>
+          <button class="dial-step" type="button" id="wb-plus" aria-label="Shift forward one place">+</button>
+        </div>
+        <p class="dial-note" id="wb-shift-note">Drag the inner ring, use the arrow keys, or type any whole number.</p>
+        <div class="presets" role="group" aria-label="Common shifts">
+          <button class="chip" type="button" data-shift="3">Caesar's shift</button>
+          <button class="chip" type="button" data-shift="13">ROT13</button>
+          <button class="chip" type="button" data-shift="random">Random</button>
+        </div>
+      </div>
+
+      <div class="console console-rest">
+        <section class="tablet" aria-labelledby="wb-tablet-title">
+          <div class="tablet-head">
+            <h2 class="tablet-title" id="wb-tablet-title">Letter by letter</h2>
+            <p class="tablet-legend" aria-hidden="true">
+              <span class="legend-top">your message</span>
+              <span class="legend-bottom">the result</span>
+            </p>
+          </div>
+          <div class="interlinear" id="wb-interlinear"></div>
+          <p class="tablet-summary" id="wb-summary"></p>
+        </section>
+
+        <section class="key" aria-labelledby="wb-key-title">
+          <h2 class="key-title" id="wb-key-title">Key for this shift</h2>
+          <div class="key-strip" id="wb-key"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- Code breaker: frequency analysis of all 26 shifts. -->
+    <section class="view view-lab" id="view-code-breaker" role="tabpanel" aria-labelledby="tab-code-breaker" hidden>
+      <p class="lede">Paste a message encrypted with an unknown shift. The Java engine tries all 26 shifts and measures which one reads most like English.</p>
+
+      <div class="lab-grid">
+        <div class="plate">
+          <label class="plate-title" for="cb-input">Intercepted message</label>
+          <textarea class="text-input" id="cb-input" rows="7" spellcheck="false" placeholder="Paste or type an encrypted message"></textarea>
+          <div class="button-row">
+            <button class="btn" type="button" id="cb-example">Try an example</button>
+            <button class="btn btn-quiet" type="button" id="cb-clear">Clear</button>
+          </div>
+          <p class="error" id="cb-error" role="alert" hidden></p>
+        </div>
+
+        <div class="plate verdict" id="cb-verdict" aria-live="polite"></div>
+
+        <section class="plate plate-wide" aria-labelledby="cb-chart-title">
+          <div class="plate-head">
+            <h2 class="plate-title" id="cb-chart-title">Letter frequencies</h2>
+            <p class="legend">
+              <span class="legend-item legend-bars">Letters in the message</span>
+              <span class="legend-item legend-profile" id="cb-profile-label">Typical English</span>
+            </p>
+          </div>
+          <div class="chart" id="cb-chart"></div>
+          <p class="plate-note">When the gold bars line up with the crimson English profile, you have found the key.</p>
+        </section>
+
+        <section class="plate plate-wide" aria-labelledby="cb-ranking-title">
+          <h2 class="plate-title" id="cb-ranking-title">Every shift, most likely first</h2>
+          <p class="plate-note" id="cb-ranking-empty">The ranking appears here once there is a message to analyse.</p>
+          <table class="ranking" id="cb-ranking" hidden>
+            <thead>
+              <tr><th scope="col">Shift</th><th scope="col">Reading</th><th scope="col"><span class="label-long">Closeness to English</span><span class="label-short">Match</span></th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <button class="btn btn-quiet" type="button" id="cb-show-all" hidden>Show all 26 shifts</button>
+        </section>
+      </div>
+    </section>
+
+    <!-- Challenge: decode intercepted Roman messages against the clock. -->
+    <section class="view view-instrument" id="view-challenge" role="tabpanel" aria-labelledby="tab-challenge" hidden>
+      <div class="console console-top">
+        <dl class="scoreboard">
+          <div><dt>Score</dt><dd id="ch-score">0</dd></div>
+          <div><dt>Streak</dt><dd id="ch-streak">0</dd></div>
+          <div><dt>Best score</dt><dd id="ch-best">0</dd></div>
+          <div><dt>Time</dt><dd id="ch-time">0:00</dd></div>
+        </dl>
+
+        <div class="field">
+          <span class="field-label" id="ch-cipher-label">Intercepted message</span>
+          <p class="intercept" id="ch-cipher" aria-labelledby="ch-cipher-label">Receiving a message from Rome</p>
+        </div>
+
+        <div class="field">
+          <span class="field-label" id="ch-reading-label">Your reading</span>
+          <p class="reading" id="ch-reading" aria-labelledby="ch-reading-label" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <div class="instrument">
+        <div class="wheel-mount" id="ch-wheel"></div>
+        <div class="dial">
+          <button class="dial-step" type="button" id="ch-minus" aria-label="Shift back one place">&minus;</button>
+          <span class="dial-readout">
+            <span class="dial-caption">Shift</span>
+            <span class="dial-value" id="ch-shift">0</span>
+          </span>
+          <button class="dial-step" type="button" id="ch-plus" aria-label="Shift forward one place">+</button>
+        </div>
+        <p class="dial-note">Turn the wheel until the message makes sense, then press Enter or check your answer.</p>
+      </div>
+
+      <div class="console console-rest">
+        <div class="button-row">
+          <button class="btn btn-primary" type="button" id="ch-check">Check my answer</button>
+          <button class="btn" type="button" id="ch-hint">Get a hint (costs 25)</button>
+          <button class="btn btn-quiet" type="button" id="ch-reveal">Show the answer</button>
+          <button class="btn btn-primary" type="button" id="ch-next" hidden>Next message</button>
+        </div>
+
+        <div class="feedback" id="ch-feedback" role="status" hidden></div>
+
+        <p class="rules">Faster answers earn more points. Hints and wrong guesses cost points, and showing the answer ends your streak.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="colophon">
+    <p>Made with Java by Brian Lukonsolo. Version 1.2.0.</p>
+  </footer>
+</body>
+</html>

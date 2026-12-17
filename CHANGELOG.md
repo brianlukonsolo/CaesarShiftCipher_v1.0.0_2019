@@ -4,6 +4,33 @@ All notable changes to this project are listed here, newest first.
 
 ---
 
+## 1.2.0 · 17 December 2026
+
+### ✨ Added
+
+- **A browser app.** Start it with `java -jar target/caesar-shift-cipher.jar --web` and open http://localhost:8080. It has three tools, all styled like the logo:
+  - 🧭 **Workbench**: an interactive cipher wheel you can drag, turn with the keyboard or set by typing. Your message changes as you type, and you can watch every letter move.
+  - 🕵️ **Code breaker**: finds the key of a message you didn't encrypt, with a chart of its letter frequencies and a ranking of all 26 shifts.
+  - 🏆 **Challenge**: a game where you decode Roman quotes against the clock, with points, streaks, hints and laurels.
+- **`CodeBreaker`**, which finds an unknown shift by comparing letter frequencies with English, and says how sure it is.
+- **A JSON web API** for encrypting, decrypting, analysing messages and playing the challenge. See the README for the endpoints.
+- **Docker support.** `docker compose up -d` builds the app, runs the tests and starts it in a small container. It runs as an ordinary user with a read-only file system, and Docker checks its health. `docker run --rm -it caesar-shift-cipher:1.2.0 --cli` starts the command-line program instead.
+
+### ✨ Changed
+
+- The command-line banner now mentions the `--web` option.
+- The web server uses only the JDK, so the project still needs no libraries apart from JUnit for the tests.
+
+### 🧪 Tests
+
+- Grew from 23 to 38 tests, adding the code breaker and every web API endpoint, including bad requests and attempts to read files outside the app.
+
+### 📝 Docs
+
+- README sections for the browser app, Docker and the web API, with screenshots.
+
+---
+
 ## 1.1.0 · 16 December 2026
 
 ### 🐛 Fixed
