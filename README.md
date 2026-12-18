@@ -34,6 +34,37 @@
   <img src="docs/images/screenshot-workbench.png" alt="The workbench: a large cipher wheel on the left, turned to shift 3. On the right, the message 'Veni, vidi, vici.' becomes 'Yhql, ylgl, ylfl.', with each letter shown above its result and a key strip for the whole alphabet." width="100%">
 </p>
 
+<!-- project-demo:start -->
+## 🎬 30-second recorded demo
+
+
+<!-- source-stats:start -->
+📏 **3,695 source lines of code** · **Languages:** JavaScript, Java, CSS, HTML, XML, Dockerfile, YAML.
+
+<details>
+<summary>Exact source lines by language</summary>
+
+| Language | Source lines |
+| --- | ---: |
+| JavaScript | 1,184 |
+| Java | 1,172 |
+| CSS | 1,065 |
+| HTML | 170 |
+| XML | 65 |
+| Dockerfile | 24 |
+| YAML | 15 |
+| **Total** | **3,695** |
+
+</details>
+
+<sub>First-party source + tests; scc 4.1.0; excludes blank/comment, vendor, generated, docs and data Counted 18 Dec 2026.</sub>
+<!-- source-stats:end -->
+
+<p align="center"><img src="docs/site/demo.gif" width="840" alt="Caesar Shift Cipher — 30-second recorded demonstration"></p>
+
+30-second browser Caesar-cipher demonstration. JavaScript follows the Java letter-shifting rules; no Java server runs in this recording.
+<!-- project-demo:end -->
+
 ## ✨ Features
 
 - 🖥️ **A browser app** with an interactive cipher wheel, a code breaker and a decoding game

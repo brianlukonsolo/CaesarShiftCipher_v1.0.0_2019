@@ -1,0 +1,36 @@
+{
+  "displayname": "Caesar Shift Cipher",
+  "total_code_lines": 3695,
+  "languages": [
+    {
+      "language": "JavaScript",
+      "lines": 1184
+    },
+    {
+      "language": "Java",
+      "lines": 1172
+    },
+    {
+      "language": "CSS",
+      "lines": 1065
+    },
+    {
+      "language": "HTML",
+      "lines": 170
+    },
+    {
+      "language": "XML",
+      "lines": 65
+    },
+    {
+      "language": "Dockerfile",
+      "lines": 24
+    },
+    {
+      "language": "YAML",
+      "lines": 15
+    }
+  ],
+  "as_of": "2026-12-18",
+  "method_label": "First-party source + tests; scc 4.1.0; excludes blank/comment, vendor, generated, docs and data"
+}
