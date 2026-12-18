@@ -1,3 +1,5 @@
+<p align="center">🌐 <strong><a href="https://brianlukonsolo.github.io/CaesarShiftCipher_v1.0.0_2019/">Explore the live project page →</a></strong></p>
+
 <p align="center">
   <img src="docs/images/logo.svg" alt="Caesar Shift Cipher logo: a Roman cipher wheel turned three places, so A lines up with D. In the centre, a laurel wreath surrounds a steaming coffee cup, the numeral III, and a ribbon reading JAVA" width="240">
 </p>
@@ -323,3 +325,7 @@ See [CHANGELOG.md](CHANGELOG.md) for what's already been done.
 <p align="center">
   <sub>Made with ☕ and a little bit of Roman history.</sub>
 </p>
+
+## GitHub Pages
+
+The [public project page](https://brianlukonsolo.github.io/CaesarShiftCipher_v1.0.0_2019/) is a static introduction with an interactive JavaScript cipher preview. The full Java application, API and challenges run locally as documented above. Pages publishes automatically from `main` → `/docs`; edit `docs/index.html` and `docs/site/` to update the site.
